@@ -28,6 +28,17 @@ window.PUBLICATIONS = [
   /* ---------------------------------------------------------------- 2026 */
   {
     year: 2026,
+    title: "Protocol for constructing correlation-based molecular networks from large-scale untargeted metabolomics data",
+    authors: "Lin H†, Zhang L, Lotfi A, Jarmusch A, Lee I, Kim A, Morton JT, Aksenov A",
+    venue: "<em>STAR Protocols</em>, 7(4):104956",
+    doi: "10.1016/j.xpro.2026.104956",
+    group: "methods",
+    tags: ["Metabolomics", "Correlation networks"],
+    software: "MetVAE",
+    featured: true
+  },
+  {
+    year: 2026,
     title: "Efficient and scalable Python implementation of ANCOM-BC and ANCOM-BC2 for omics differential abundance testing",
     authors: "Wu Z, Lin H, Morton JT, Zhu Q",
     venue: "<em>Bioinformatics</em>, btag767",
@@ -56,18 +67,6 @@ window.PUBLICATIONS = [
     doi: "10.3389/fcimb.2026.1900578",
     group: "methods",
     tags: ["Multi-omics", "Parkinson’s disease", "Student-led"],
-    featured: true
-  },
-  {
-    year: 2026,
-    title: "Protocol for constructing correlation-based molecular networks from large-scale untargeted metabolomics data",
-    authors: "Lin H†, Zhang L, Lotfi A, Jarmusch A, Lee I, Kim A, Morton JT, Aksenov A",
-    venue: "<em>bioRxiv</em>",
-    doi: "10.1101/2025.04.26.649581",
-    group: "methods",
-    tags: ["Metabolomics", "Correlation networks"],
-    software: "MetVAE",
-    status: "Under revision at STAR Protocols",
     featured: true
   },
   {
