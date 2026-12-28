@@ -122,7 +122,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
   color: var(--ink); letter-spacing: -.02em;
 }
 .brand, .brand:hover { text-decoration: none; }
-.brand .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--brand); display: inline-block; }
+.brand-icon { width: 28px; height: 28px; border-radius: 6px; align-self: center; flex: none; }
 .brand small {
   font-family: var(--mono); font-size: .64rem; font-weight: 500; color: var(--muted);
   letter-spacing: .1em; text-transform: uppercase;
@@ -161,6 +161,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
   .nav-links.open { display: flex; }
   .nav-links > li > a { flex: 1 1 auto; padding: 11px 8px; font-size: .95rem; }
 }
+/* Just above the breakpoint the nine items need the width the label takes. */
+@media (min-width: 941px) and (max-width: 980px) { .brand small { display: none; } }
 @media (max-width: 420px) { .brand small { display: none; } }
 
 /* ==========================================================================

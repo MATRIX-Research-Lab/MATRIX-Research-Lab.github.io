@@ -71,15 +71,15 @@ Text sits between HTML tags. Change the text and leave the tags alone.
 Every color is a token in the `:root` block. Two rules keep the page calm, and both are
 easy to undo by accident.
 
-**The red is reserved.** `--brand` appears in five places and nowhere else: the brand dot,
-the current-page navigation item, the primary button, the tagline rule, and `.tag-hi`. The
-focus ring is a sixth, deliberate, because a focus indicator should be the most distinct
+**The red is reserved.** `--brand` appears in four places and nowhere else: the
+current-page navigation item, the primary button, the tagline rule, and `.tag-hi`. The
+focus ring is a fifth, deliberate, because a focus indicator should be the most distinct
 thing on the page. Adding a sixth decorative use is what made the old palette loud; if
 something needs emphasis, reach for `--accent` (ochre) or `--ink`.
 
     grep -n 'var(--brand)' docs/assets/css/style.css
 
-should return those six lines and no others.
+should return those five lines and no others.
 
 **Links are ink, not colored.** Body links are `--ink` with an `--accent` underline, and
 move to `--accent` on hover. Chrome links (nav, buttons, brand, cards, tags) set
@@ -198,8 +198,9 @@ any more, and the submenu machinery is gone with it: no `.has-sub`, no `.sub`, n
 `.sub-toggle`, no `closeSubs`, and no `:focus-within` rules to keep working with scripting
 off.
 
-Nine items measure 682px at `.84rem` beside a 202px brand, so the bar holds down to a 940px
-viewport and collapses to the drawer below that. That is the same breakpoint at which the
+Nine items measure 682px at `.84rem` beside a 209px brand (the 28px lab icon,
+`assets/img/icon.svg`, the name, and the label), so the bar holds down to a 940px viewport and
+collapses to the drawer below that. Between 941px and 980px the label is hidden to make room. That is the same breakpoint at which the
 hero figure moves under the copy, so the whole site changes shape at one number. Adding a
 tenth page means re-measuring: shave the type again, or accept a higher breakpoint.
 
