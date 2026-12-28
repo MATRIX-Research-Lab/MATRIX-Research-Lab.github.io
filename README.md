@@ -17,7 +17,7 @@ index.html          Home
 research.html       Research threads
 grants.html         Funding, current and past
 publications.html   Publication list
-software.html       ANCOMBC, MetVAE, TriGer, q2-composition
+software.html       One line and one link per method, to the software website
 teaching.html       Courses, talks, open materials
 mentoring.html      Mentee projects and committees
 people.html         PI, mentees, collaborators
@@ -25,7 +25,7 @@ join.html           Graduate admissions pointer
 contact.html        Email, phone, office
 
 assets/css/style.css      Styling. Colors are in the :root block at the top.
-assets/js/main.js         Mobile menu, disclosure controls, printing, copyright year.
+assets/js/main.js         Mobile menu, printing, copyright year.
 assets/js/hero.js         The hero figure. Home page only.
 assets/js/publications.js Publication list. Edit this to add a paper.
 assets/js/pubs.js         Rendering code for that list.
@@ -59,8 +59,9 @@ Text sits between HTML tags. Change the text and leave the tags alone.
   frame, so a portrait headshot works without hand-cropping.
 - Tags: `tag-on` sage, `tag-off` neutral, `tag-hi` red.
 - Navigation and footer are repeated in all ten files. Adding or renaming a page means
-  editing every one, and each page marks its own item with `aria-current="page"`, so keep
-  the ten copies identical apart from that.
+  editing every one. Each page in the menu marks its own item with `aria-current="page"`.
+  Grants marks Research, and Teaching and Mentoring mark People, with `aria-current="true"`.
+  Keep the ten copies identical apart from that.
 - The icon sprite is the second block repeated in all ten files, for the same reason: there
   is no build step. See "Icons" below.
 - Motion: durations and easings are tokens in the `:root` block (`--dur`, `--ease`, and
@@ -154,7 +155,7 @@ renders from that file. Scholar stays linked for the complete record.
       carry 4200 Valley Drive, Suite 2242 and 301-405-2438. Both are pending an update.
 - [ ] Syllabus PDF at `docs/assets/files/epib674-syllabus.pdf`, if it becomes public
 - [ ] Mentee names and photos in `docs/people.html`
-- [ ] Citation counts on `docs/index.html`, once or twice a year
+- [ ] A key paper for Explainable AI on `docs/index.html` and `docs/research.html`
 - [ ] Teaching philosophy and mentoring paragraphs, in your own words
 - [ ] Terp Young Scholars course number, title, and year in `docs/teaching.html`, once VPAC
       approves the course and Extended Studies accepts it. Working plan in `tys-plan.md`,
@@ -181,53 +182,34 @@ section.
 
 ## Navigation
 
-Nine flat items, every page one click from every other page:
+Six flat items and no submenus:
 
 ```
-Research  Grants  Publications  Software  Teaching  Mentoring  People  Join  Contact
+Research  Publications  Software  People  Join  Contact
 ```
 
-Home is the brand mark on the left, which carries `aria-current="page"` on the home page;
-every other page carries it on its own item.
+Home is the brand mark on the left. Grants belongs to Research, and Teaching and Mentoring
+belong to People. An earlier version placed such pages in submenus, where visitors had no
+reason to look for them. They are therefore linked in plain view: at the top of their parent
+page, in the last section of the home page, and in the footer of every page.
 
-These were once five items with Grants and Software folded under Research, Join under
-People and Mentoring under Teaching. The fold was a mistake: a visitor looking for grant or
-software information had no reason to open a chevron, so the two pages that most establish
-the lab's record were the two hardest to reach. Nothing is hidden behind a hover or a tap
-any more, and the submenu machinery is gone with it: no `.has-sub`, no `.sub`, no
-`.sub-toggle`, no `closeSubs`, and no `:focus-within` rules to keep working with scripting
-off.
+The menu becomes a drawer at 940px and below, the width at which the hero figure moves under
+the copy.
 
-Nine items measure 682px at `.84rem` beside a 209px brand (the 28px lab icon,
-`assets/img/icon.svg`, the name, and the label), so the bar holds down to a 940px viewport and
-collapses to the drawer below that. Between 941px and 980px the label is hidden to make room. That is the same breakpoint at which the
-hero figure moves under the copy, so the whole site changes shape at one number. Adding a
-tenth page means re-measuring: shave the type again, or accept a higher breakpoint.
+## Home page sections
 
-## Disclosure cards
+- **Research topics** (`.topics`): a title, two sentences, and one key paper per topic, always
+  visible. Cite only a paper that belongs to the topic.
+- **Selected papers and software** (`.pair`): three papers, and one line per method with a link
+  to its page on the software website. Installation and citation details are kept only on that
+  website, so that they are edited in one place.
+- **News**: the five most recent items. When adding one, move the oldest of the five into
+  `<details class="older">`. `main.js` opens this block for printing.
 
-The research themes on the home page and the five threads on `research.html` are
-`<details class="card">`: the icon, title and a one-line teaser stay visible, and the full
-text opens on click. The teaser is not decoration, it is what keeps a closed page readable
-and worth indexing. Hover only lifts the card and firms the
-chevron; it never opens anything, so a mouse and a finger behave the same way.
+## Text
 
-Native `<details>` was the point. Keyboard and screen-reader support come free, find-in-page
-reaches the collapsed text in current browsers, and `main.js` opens every disclosure before
-printing and restores it afterwards. Do not rebuild this as a hover reveal or as
-JavaScript-driven show and hide.
-
-The grid holding them needs `grid-disclose` alongside `grid-3`, or an open card stretches
-the rest of its row to match. `research.html` uses `.stack` instead, a single column, because
-a two-column grid would halve the measure of prose that long.
-
-Expand all and Collapse all are declarative: a button carries `data-details="open"` or
-`"close"` and `data-scope="<selector>"`, and `main.js` handles it through the same delegated
-listener and the same `eachDetails` traversal the print handlers use. Any page can add the
-pair without new script.
-
-Stats, news, and the explore cards are deliberately left expanded. They run to a line or two
-each, so collapsing them would hide content without reducing density.
+Body text is at least 16px and labels are at least 13px. `main p` is limited to `60ch`, about 70
+characters of Inter. Write "microbial taxa" rather than "taxa".
 
 ## The hero figure
 
@@ -246,7 +228,7 @@ reader with scripting off or reduced motion:
 
 | Condition | What renders |
 |---|---|
-| Reduced motion, or scripting off | The 81 flat rects, static |
+| Reduced motion, or scripting off | The 81 flat rects, static, without the pause button |
 | Otherwise | Brushwork only, moving continuously |
 
 `#matrix-figure.painted > rect { opacity: 0 }` is added only after the strokes exist, so a
@@ -276,6 +258,9 @@ every stroke's opacity. Without it the figure visibly dims and brightens as it r
 **Pace.** 7s holding a configuration, 5s morphing to the next, 48s for the full cycle.
 During a hold the only motion is each stroke breathing on its own 7 to 15 second cycle with
 a negative start delay, so the ensemble never repeats and never resynchronises.
+
+**The reader can stop it.** `hero.js` shows a "Pause animation" button below the figure. The figure
+holds no data, so each caption begins with "Illustration".
 
 **It stops when nobody is looking.** An `IntersectionObserver` pauses it when the figure
 leaves the viewport and `visibilitychange` pauses it when the tab is hidden; both set

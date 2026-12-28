@@ -58,11 +58,8 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">&#9776;</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="research.html">Research</a></li>
-      <li><a href="grants.html">Grants</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="software.html">Software</a></li>
-      <li><a href="teaching.html">Teaching</a></li>
-      <li><a href="mentoring.html">Mentoring</a></li>
       <li><a href="people.html">People</a></li>
       <li><a href="join.html">Join</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -93,8 +90,8 @@
           <a class="btn btn-outline" href="join.html">Prospective students</a>
         </div>
       </div>
-      <div class="hero-figure" aria-hidden="true">
-        <svg id="matrix-figure" viewBox="0 0 274 274" width="100%" role="presentation">
+      <div class="hero-figure">
+        <svg id="matrix-figure" viewBox="0 0 274 274" width="100%" aria-hidden="true">
           <rect x="0" y="0" width="26" height="26" rx="3" fill="var(--fig-cool)" fill-opacity="0.15"/>
           <rect x="31" y="0" width="26" height="26" rx="3" fill="none" stroke="var(--line-2)" stroke-opacity="0.35"/>
           <rect x="62" y="0" width="26" height="26" rx="3" fill="var(--fig-warm)" fill-opacity="0.49"/>
@@ -177,7 +174,9 @@
           <rect x="217" y="248" width="26" height="26" rx="3" fill="var(--fig-warm)" fill-opacity="0.55"/>
           <rect x="248" y="248" width="26" height="26" rx="3" fill="var(--fig-warm)" fill-opacity="0.2"/>
         </svg>
-        <p class="figure-note">A sparse abundance matrix: taxa &times; samples</p>
+        <p class="figure-note" aria-hidden="true">Illustration of a sparse abundance matrix: microbial taxa &times; samples</p>
+        <!-- hero.js shows this button only when the animation runs. -->
+        <button class="figure-toggle" type="button" hidden>Pause animation</button>
       </div>
     </div>
   </div>
@@ -195,90 +194,94 @@
         </p>
       </div>
 
-      <div class="grid grid-3 grid-disclose">
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#ic-composition"/></svg>
-            </div>
-            <h3>Compositional data analysis</h3>
-          </summary>
-          <div class="disclosure">
-            <p>Bias-corrected differential abundance for microbiome and other relative-abundance data, with rigorous control of false discoveries.</p>
+      <ul class="topics">
+        <li>
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-composition"/></svg>Compositional data analysis</h3>
+          <div>
+            <p>Bias-corrected differential abundance for microbiome and other relative-abundance data, with rigorous control of false discoveries. The methods extend to multiple groups, covariate adjustment, and repeated measures.</p>
+            <p class="key-paper">Key paper: <a href="https://doi.org/10.1038/s41467-020-17041-7">Analysis of compositions of microbiomes with bias correction</a>. <em>Nature Communications</em> (2020).</p>
           </div>
-        </details>
-
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#ic-integration"/></svg>
-            </div>
-            <h3>Multi-omics integration</h3>
-          </summary>
-          <div class="disclosure">
-            <p>Joint modeling across metagenomics, metabolomics, proteomics, and clinical data to recover signals no single assay reveals.</p>
+        </li>
+        <li>
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-integration"/></svg>Multi-omics integration</h3>
+          <div>
+            <p>Joint modeling across metagenomics, metabolomics, proteomics, and clinical data to recover signals no single assay reveals. We develop correlation and latent-structure estimators that link multiple omics layers.</p>
+            <p class="key-paper">Key paper: <a href="https://doi.org/10.64898/2026.09.10.749540">Structured cross-omics interaction discovery with a triple-graph model</a>. <em>bioRxiv</em> (2026, preprint).</p>
           </div>
-        </details>
-
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#ic-causal"/></svg>
-            </div>
-            <h3>Causal inference</h3>
-          </summary>
-          <div class="disclosure">
-            <p>Mediation, confounding, and treatment-effect estimation in observational omics studies, longitudinal cohorts, and clinical trials.</p>
+        </li>
+        <li>
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-causal"/></svg>Causal inference</h3>
+          <div>
+            <p>Mediation, confounding, and treatment-effect estimation in observational omics studies, longitudinal cohorts, and clinical trials. The aim is to identify which features plausibly lie on a causal pathway, not only which features differ.</p>
+            <p class="key-paper">Key paper: <a href="https://doi.org/10.1111/irv.70133">Impact of ventilation on respiratory virus transmission in college residence hall cohorts: potential for causal inference about mode of transmission</a>. <em>Influenza and Other Respiratory Viruses</em> (2025).</p>
           </div>
-        </details>
-
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#ic-xai"/></svg>
-            </div>
-            <h3>Explainable AI</h3>
-          </summary>
-          <div class="disclosure">
-            <p>Machine-learning models whose predictions come with an interpretable account of <em>why</em>, a prerequisite for biomedical adoption.</p>
+        </li>
+        <li>
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-xai"/></svg>Explainable AI</h3>
+          <div>
+            <p>Machine-learning models whose predictions come with an interpretable account of <em>why</em>, a prerequisite for biomedical adoption. The models pair prediction with uncertainty quantification and feature attributions suited to correlated omics data.</p>
           </div>
-        </details>
-
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#ic-environment"/></svg>
-            </div>
-            <h3>Environmental health</h3>
-          </summary>
-          <div class="disclosure">
-            <p>Linking exposures to the microbiome, the metabolome, and downstream health outcomes across the life course.</p>
+        </li>
+        <li>
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-environment"/></svg>Environmental health</h3>
+          <div>
+            <p>Linking exposures to the microbiome, the metabolome, and downstream health outcomes across the life course. Current projects address wildfire smoke, extreme heat, late-onset asthma, and airborne transmission.</p>
+            <p class="key-paper">Key paper: <a href="https://doi.org/10.1016/j.ekir.2025.04.002">The 2023 Canadian wildfires and risk of hospitalization and mortality among hemodialysis patients in the United States</a>. <em>Kidney International Reports</em> (2025).</p>
           </div>
-        </details>
-
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#ic-software"/></svg>
-            </div>
-            <h3>Open-source software</h3>
-          </summary>
-          <div class="disclosure">
-            <p>Every method is released with documented, maintained R or Python software, so that findings are reproducible by anyone.</p>
-          </div>
-        </details>
-      </div>
+        </li>
+      </ul>
+      <p class="more"><a href="research.html">More about our research</a></p>
     </div>
   </section>
 
-  <!-- ============ IMPACT NUMBERS ============ -->
+  <!-- ============ PAPERS AND SOFTWARE ============ -->
   <section class="soft">
     <div class="wrap">
-      <div class="grid grid-4">
-        <div class="card stat"><div class="num">4,500+</div><div class="lbl">Citations</div></div>
-        <div class="card stat"><div class="num">17</div><div class="lbl">h-index</div></div>
-        <div class="card stat"><div class="num">ANCOM-BC</div><div class="lbl">Bioconductor package</div></div>
-        <div class="card stat"><div class="num">6</div><div class="lbl">Disease areas</div></div>
+      <div class="pair">
+        <div>
+          <h2>Selected papers</h2>
+          <ul class="link-list">
+            <li>
+              <a href="https://doi.org/10.1038/s41592-023-02092-7">Multi-group analysis of compositions of microbiomes with covariate adjustments and repeated measures</a>
+              <p>Lin H, Peddada SD. <em>Nature Methods</em> (2024). Method: ANCOM-BC2.</p>
+            </li>
+            <li>
+              <a href="https://doi.org/10.1038/s41467-022-32243-x">Linear and nonlinear correlation estimators unveil undescribed taxa interactions in microbiome data</a>
+              <p>Lin H, Eggesb&oslash; M, Peddada SD. <em>Nature Communications</em> (2022). Method: SECOM.</p>
+            </li>
+            <li>
+              <a href="https://doi.org/10.1016/j.xpro.2026.104956">Protocol for constructing correlation-based molecular networks from large-scale untargeted metabolomics data</a>
+              <p>Lin H, Zhang L, Lotfi A, et al. <em>STAR Protocols</em> (2026). Method: MetVAE.</p>
+            </li>
+          </ul>
+          <p class="more"><a href="publications.html">All publications</a></p>
+        </div>
+        <div>
+          <h2>Open-source software</h2>
+          <ul class="link-list">
+            <li>
+              <a href="https://matrix-research-lab.github.io/software/tools/ancombc.html">ANCOM-BC</a>
+              <p>Differences in microbial taxa between groups. <span class="platforms">R, Python, QIIME 2</span></p>
+            </li>
+            <li>
+              <a href="https://matrix-research-lab.github.io/software/tools/ancombc2.html">ANCOM-BC2</a>
+              <p>Several groups, covariates, and repeated measures. <span class="platforms">R, Python, QIIME 2</span></p>
+            </li>
+            <li>
+              <a href="https://matrix-research-lab.github.io/software/tools/secom.html">SECOM</a>
+              <p>Correlations between microbial taxa. <span class="platforms">R</span></p>
+            </li>
+            <li>
+              <a href="https://matrix-research-lab.github.io/software/tools/metvae.html">MetVAE</a>
+              <p>Correlation networks of metabolites. <span class="platforms">R, Python, GNPS</span></p>
+            </li>
+            <li>
+              <a href="https://matrix-research-lab.github.io/software/tools/triger.html">TriGer</a>
+              <p>Associations across two omics layers. <span class="platforms">R, Python, MATLAB</span></p>
+            </li>
+          </ul>
+          <p class="more"><a href="https://matrix-research-lab.github.io/software/">Software website, with documentation and tutorials</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -311,6 +314,10 @@
           <time datetime="2026-06">Jun 2026</time>
           <p>Invited talk on <em>Predicting Mortality in Older Men Through Multi-Omics Integration</em> at the ICSA Applied Statistics Symposium, following the same talk at ENAR in March.</p>
         </li>
+      </ul>
+      <details class="older">
+        <summary>Earlier news</summary>
+        <ul class="news">
         <li>
           <time datetime="2025-09">Sep 2025</time>
           <p>NIEHS funds a new <a href="grants.html">R21</a> on the health impacts of wildfires and extreme heat among end-stage kidney disease patients, with Dr. Lin as contact PI.</p>
@@ -323,30 +330,29 @@
           <time datetime="2020-07">Jul 2020</time>
           <p><em>ANCOM-BC</em> published in <em>Nature Communications</em>, now a standard method for microbiome differential abundance analysis.</p>
         </li>
-      </ul>
+        </ul>
+      </details>
     </div>
   </section>
 
   <!-- ============ EXPLORE + CTA ============ -->
   <section class="soft">
     <div class="wrap">
+      <h2 class="lead-in">Grants, teaching, and mentoring</h2>
       <div class="grid grid-3">
         <a class="card" href="grants.html">
           <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-grants"/></svg></div>
-          <span class="kicker">Grants</span>
-          <h3>Research support</h3>
+          <h3>Grants</h3>
           <p>Active and completed awards funding the lab's methodological and collaborative work.</p>
         </a>
         <a class="card" href="teaching.html">
           <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-teaching"/></svg></div>
-          <span class="kicker">Teaching</span>
-          <h3>Courses &amp; workshops</h3>
+          <h3>Teaching</h3>
           <p>Courses at UMCP, invited talks at ENAR and JSM, and openly available materials.</p>
         </a>
         <a class="card" href="mentoring.html">
           <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-mentoring"/></svg></div>
-          <span class="kicker">Mentoring</span>
-          <h3>Student work</h3>
+          <h3>Mentoring</h3>
           <p>Mentee projects, student-led papers, theses, and where our alumni have gone.</p>
         </a>
       </div>
@@ -377,7 +383,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>MATRIX Lab</h4>
+        <h2>MATRIX Lab</h2>
         <p>Multi-omic Analytics, Translational Research, Inference &amp; eXplainable AI.</p>
         <p>Department of Epidemiology and Biostatistics<br>
            University of Maryland School of Public Health<br>
@@ -385,7 +391,7 @@
            College Park, MD 20742</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2>Site</h2>
         <ul>
           <li><a href="research.html">Research</a></li>
           <li><a href="grants.html">Grants</a></li>
@@ -395,14 +401,15 @@
           <li><a href="mentoring.html">Mentoring</a></li>
           <li><a href="people.html">People</a></li>
           <li><a href="join.html">Join</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Elsewhere</h4>
+        <h2>Elsewhere</h2>
         <ul>
           <li><a href="https://sph.umd.edu/people/huang-lin">UMCP faculty profile</a></li>
           <li><a href="https://scholar.google.com/citations?user=ysKnF2EAAAAJ&amp;hl=en">Google Scholar</a></li>
-          <li><a href="https://www.bioconductor.org/packages/ANCOMBC/">Bioconductor: ANCOMBC</a></li>
+          <li><a href="https://matrix-research-lab.github.io/software/">Open-source software website</a></li>
           <li><a href="mailto:hlin1239@umd.edu">hlin1239@umd.edu</a></li>
         </ul>
       </div>

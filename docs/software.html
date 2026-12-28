@@ -43,11 +43,8 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">&#9776;</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="research.html">Research</a></li>
-      <li><a href="grants.html">Grants</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="software.html" aria-current="page">Software</a></li>
-      <li><a href="teaching.html">Teaching</a></li>
-      <li><a href="mentoring.html">Mentoring</a></li>
       <li><a href="people.html">People</a></li>
       <li><a href="join.html">Join</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -61,129 +58,38 @@
       <div>
         <h1>Software</h1>
         <p>A method that nobody can run is not a method. Everything we publish ships as documented, maintained open-source code.</p>
-        <p>Installation, documentation, and worked tutorials for every method are on the lab's software website.</p>
-        <p><a class="btn btn-primary" href="https://matrix-research-lab.github.io/software/">Open-source software website &rarr;</a></p>
+        <p class="page-links"><a class="btn btn-primary" href="https://matrix-research-lab.github.io/software/">Open-source software website &rarr;</a></p>
       </div>
       <div class="page-mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-software"/></svg></div>
     </div>
   </div>
 
   <section>
-    <div class="wrap">
-      <div class="grid grid-2">
-
-        <div class="card">
-          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-composition"/></svg></div>
-          <h3>ANCOMBC</h3>
-          <p class="role">R / Bioconductor</p>
-          <p>
-            Differential abundance analysis for microbiome and other compositional data. Implements
-            <strong>ANCOM-BC</strong> (two-group, bias-corrected) and <strong>ANCOM-BC2</strong>
-            (multi-group, covariate adjustment, repeated measures), plus <strong>SECOM</strong> for
-            linear and nonlinear taxa&ndash;taxa correlation. ANCOM-BC and ANCOM-BC2 are also
-            implemented in Python in scikit-bio, described in <em>Bioinformatics</em> (2026).
-          </p>
-          <p><code>BiocManager::install("ANCOMBC")</code></p>
-          <p class="pub-links">
-            <a class="tag tag-hi" href="https://www.bioconductor.org/packages/ANCOMBC/">Bioconductor</a>
-            <a class="tag" href="https://github.com/MATRIX-Research-Lab/ANCOMBC">GitHub</a>
-            <a class="tag" href="https://scikit.bio/">scikit-bio (Python)</a>
-            <a class="tag" href="https://matrix-research-lab.github.io/software/tutorials/">Tutorials</a>
-            <a class="tag" href="publications.html">Cite</a>
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-integration"/></svg></div>
-          <h3>MetVAE</h3>
-          <p class="role">R / Python / GNPS</p>
-          <p>
-            Sparse correlation networks from untargeted metabolomics data. A variational autoencoder
-            imputes values below the detection limit, sample covariates are adjusted for, and
-            metabolite pairs are retained by multiple testing or by sparse estimation of correlation.
-            A graphical interface is available through GNPS_Local. The Bioconductor submission of the
-            R package is under review.
-          </p>
-          <p><code>BiocManager::install("MATRIX-Research-Lab/MetVAE")</code><br>
-             <code>pip install metvae</code></p>
-          <p class="pub-links">
-            <a class="tag tag-hi" href="https://github.com/MATRIX-Research-Lab/MetVAE">R</a>
-            <a class="tag tag-hi" href="https://pypi.org/project/metvae/">PyPI</a>
-            <a class="tag" href="https://github.com/MATRIX-Research-Lab/MetVAE-PyPI">Python GitHub</a>
-            <a class="tag" href="https://github.com/Some-Earth-2514/GNPS_Local">GNPS_Local</a>
-            <a class="tag" href="https://matrix-research-lab.github.io/software/tools/metvae.html">Tutorial</a>
-            <a class="tag" href="publications.html">Cite</a>
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-network"/></svg></div>
-          <h3>TriGer</h3>
-          <p class="role">R / Python / MATLAB</p>
-          <p>
-            Structured cross-omics interaction discovery with a triple-graph model. TriGer detects
-            modules of features that are densely associated across two omics layers and coherent
-            within each layer. The R and Python packages give identical results; the Bioconductor
-            submission of the R package is under review. The MATLAB implementation is by Jiaao Yu.
-          </p>
-          <p><code>remotes::install_github("MATRIX-Research-Lab/TriGer")</code><br>
-             <code>pip install triger</code></p>
-          <p class="pub-links">
-            <a class="tag tag-hi" href="https://github.com/MATRIX-Research-Lab/TriGer">R</a>
-            <a class="tag tag-hi" href="https://pypi.org/project/triger/">PyPI</a>
-            <a class="tag" href="https://github.com/MATRIX-Research-Lab/TriGer-PyPI">Python GitHub</a>
-            <a class="tag" href="https://github.com/jy2941/TriGer">MATLAB</a>
-            <a class="tag" href="https://matrix-research-lab.github.io/software/tools/triger.html">Tutorial</a>
-            <a class="tag" href="publications.html">Cite</a>
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-software"/></svg></div>
-          <h3>q2-composition</h3>
-          <p class="role" style="color:var(--muted);font-weight:600;font-size:.9rem">Contributor</p>
-          <p>
-            The QIIME 2 plugin for compositional data analysis, which brings ANCOM-BC and ANCOM-BC2
-            to the QIIME 2 ecosystem so microbiome researchers can run bias-corrected differential
-            abundance inside their existing pipeline.
-          </p>
-          <p class="pub-links">
-            <a class="tag" href="https://www.bioconductor.org/packages/ANCOMBC/">Related: ANCOMBC</a>
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-network"/></svg></div>
-          <h3>More coming</h3>
-          <p class="role" style="color:var(--muted);font-weight:600;font-size:.9rem">In development</p>
-          <p>
-            New tools for causal mediation with compositional mediators, further multi-omics
-            integration, and explainable prediction models are in development and will be released here.
-          </p>
-          <p class="pub-links">
-            <a class="tag" href="contact.html">Ask about early access</a>
-          </p>
-        </div>
-
-      </div>
-
-      <div class="wrap narrow" style="padding:0;margin-top:3rem">
-        <h2>How to cite</h2>
-        <p>If our software supports your work, please cite the corresponding method paper:</p>
-        <ul>
-          <li><strong>ANCOM-BC</strong>: Lin H, Peddada SD. <em>Nature Communications</em> 11:3514 (2020).</li>
-          <li><strong>ANCOM-BC2</strong>: Lin H, Peddada SD. <em>Nature Methods</em> 21:83&ndash;91 (2024).</li>
-          <li><strong>ANCOM-BC and ANCOM-BC2 in Python</strong>: Wu Z, Lin H, Morton JT, Zhu Q.
-              <em>Bioinformatics</em> btag767 (2026).
-              <a href="https://doi.org/10.1093/bioinformatics/btag767">doi:10.1093/bioinformatics/btag767</a></li>
-          <li><strong>SECOM</strong>: Lin H, Eggesb&oslash; M, Peddada SD. <em>Nature Communications</em> 13:4946 (2022).</li>
-          <li><strong>MetVAE</strong>: Lin H, Zhang L, Lotfi A, Jarmusch A, Lee I, Kim A, Morton JT,
-              Aksenov A. <em>STAR Protocols</em> 7(4):104956 (2026).
-              <a href="https://doi.org/10.1016/j.xpro.2026.104956">doi:10.1016/j.xpro.2026.104956</a></li>
-          <li><strong>TriGer</strong>: Yu J, Lin H, Chen S. <em>bioRxiv</em> (2026).
-              <a href="https://doi.org/10.64898/2026.09.10.749540">doi:10.64898/2026.09.10.749540</a></li>
-        </ul>
-      </div>
+    <div class="wrap narrow">
+      <ul class="topics">
+        <li>
+          <h2 class="h3"><a href="https://matrix-research-lab.github.io/software/tools/ancombc.html">ANCOM-BC</a></h2>
+          <p>Tests which microbial taxa differ in abundance between groups, corrected for bias. <span class="platforms">R, Python, QIIME 2</span></p>
+        </li>
+        <li>
+          <h2 class="h3"><a href="https://matrix-research-lab.github.io/software/tools/ancombc2.html">ANCOM-BC2</a></h2>
+          <p>Tests which microbial taxa differ across several groups, with covariate adjustment and repeated measures. <span class="platforms">R, Python, QIIME 2</span></p>
+        </li>
+        <li>
+          <h2 class="h3"><a href="https://matrix-research-lab.github.io/software/tools/secom.html">SECOM</a></h2>
+          <p>Estimates linear and nonlinear correlations between microbial taxa. <span class="platforms">R</span></p>
+        </li>
+        <li>
+          <h2 class="h3"><a href="https://matrix-research-lab.github.io/software/tools/metvae.html">MetVAE</a></h2>
+          <p>Constructs correlation networks from untargeted metabolomics data with values below the detection limit. <span class="platforms">R, Python, GNPS</span></p>
+        </li>
+        <li>
+          <h2 class="h3"><a href="https://matrix-research-lab.github.io/software/tools/triger.html">TriGer</a></h2>
+          <p>Finds modules of features associated across two omics layers. <span class="platforms">R, Python, MATLAB</span></p>
+        </li>
+      </ul>
+      <p class="after-list">Each link opens the method's page on the software website, with installation, a tutorial on real data, and the paper to cite. New methods for mediation analysis and multi-omics integration are in development.</p>
+      <p>For help or to report a problem, see the <a href="https://matrix-research-lab.github.io/software/community.html">help page</a>.</p>
     </div>
   </section>
 </main>
@@ -192,7 +98,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>MATRIX Lab</h4>
+        <h2>MATRIX Lab</h2>
         <p>Multi-omic Analytics, Translational Research, Inference &amp; eXplainable AI.</p>
         <p>Department of Epidemiology and Biostatistics<br>
            University of Maryland School of Public Health<br>
@@ -200,7 +106,7 @@
            College Park, MD 20742</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2>Site</h2>
         <ul>
           <li><a href="research.html">Research</a></li>
           <li><a href="grants.html">Grants</a></li>
@@ -210,14 +116,15 @@
           <li><a href="mentoring.html">Mentoring</a></li>
           <li><a href="people.html">People</a></li>
           <li><a href="join.html">Join</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Elsewhere</h4>
+        <h2>Elsewhere</h2>
         <ul>
           <li><a href="https://sph.umd.edu/people/huang-lin">UMCP faculty profile</a></li>
           <li><a href="https://scholar.google.com/citations?user=ysKnF2EAAAAJ&amp;hl=en">Google Scholar</a></li>
-          <li><a href="https://www.bioconductor.org/packages/ANCOMBC/">Bioconductor: ANCOMBC</a></li>
+          <li><a href="https://matrix-research-lab.github.io/software/">Open-source software website</a></li>
           <li><a href="mailto:hlin1239@umd.edu">hlin1239@umd.edu</a></li>
         </ul>
       </div>

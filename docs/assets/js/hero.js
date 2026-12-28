@@ -268,10 +268,10 @@
        the same number across the full width, so without this the figure would
        visibly dim and brighten as it reorganised. */
     var PHASES = [
-      { layout: matrix,      gain: 1,    caption: 'Multi-omic analytics: a sparse abundance matrix' },
-      { layout: arms,        gain: 1.55, caption: 'Translational research: two arms separating over time' },
-      { layout: posterior,   gain: 1.25, caption: 'Inference: an effect estimate and its uncertainty' },
-      { layout: attribution, gain: 1.45, caption: 'Explainable AI: ranked feature attributions' }
+      { layout: matrix,      gain: 1,    caption: 'Illustration of multi-omic analytics: a sparse abundance matrix' },
+      { layout: arms,        gain: 1.55, caption: 'Illustration of translational research: two arms separating over time' },
+      { layout: posterior,   gain: 1.25, caption: 'Illustration of inference: an effect estimate and its uncertainty' },
+      { layout: attribution, gain: 1.45, caption: 'Illustration of explainable AI: ranked feature attributions' }
     ];
 
     /* CSS interpolates the degree value literally, so 350 to 10 spins the long
@@ -352,11 +352,12 @@
     requestAnimationFrame(function () { requestAnimationFrame(launch); });
     setTimeout(launch, 400);
 
-    /* ---- The cycle, and the two reasons to stop it ---------------------------
+    /* ---- The cycle, and the three reasons to stop it -------------------------
        A perpetual animation has to be honest about battery. It runs only while
-       the figure is on screen and the tab is being looked at. */
+       the figure is on screen, the tab is being looked at, and the reader has
+       not paused it. */
     var timer = null, running = true;
-    var onScreen = true, visible = !document.hidden;
+    var onScreen = true, visible = !document.hidden, stopped = false;
 
     /* The opening matrix is held for less than a full cycle. A reader who
        arrives and leaves within ten seconds should still see the figure
@@ -375,7 +376,7 @@
     }
 
     function sync() {
-      var go = onScreen && visible;
+      var go = onScreen && visible && !stopped;
       if (go === running) return;
       running = go;
       layer.classList.toggle('paused', !go);
@@ -394,6 +395,16 @@
       visible = !document.hidden;
       sync();
     });
+
+    var toggle = document.querySelector('.figure-toggle');
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', function () {
+        stopped = !stopped;
+        toggle.textContent = stopped ? 'Play animation' : 'Pause animation';
+        sync();
+      });
+    }
 
     /* A small hook so the cycle can be stepped in testing without waiting out
        a phase in real time. */

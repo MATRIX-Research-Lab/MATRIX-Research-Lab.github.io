@@ -97,7 +97,7 @@ window.PUBLICATIONS = [
     title: "Impact of ventilation on respiratory virus transmission in college residence hall cohorts: potential for causal inference about mode of transmission",
     authors: "Gold TL, McPhaul KM, Lin H, Doughty R, Berry IM, Hong F, Lai J, Treangen TJ, Srebric J, Milton DK",
     venue: "<em>Influenza and Other Respiratory Viruses</em>, 19(7):e70133",
-    doi: null,
+    doi: "10.1111/irv.70133",
     group: "collaborative",
     tags: ["Causal inference", "Transmission"],
     featured: false
@@ -107,7 +107,7 @@ window.PUBLICATIONS = [
     title: "The 2023 Canadian wildfires and risk of hospitalization and mortality among hemodialysis patients in the United States",
     authors: "Song H, Liang M, Sieck NE, Lin H, …, Liang XZ",
     venue: "<em>Kidney International Reports</em>, 10(6):1750–1760",
-    doi: null,
+    doi: "10.1016/j.ekir.2025.04.002",
     group: "collaborative",
     tags: ["Environmental health", "Wildfires"],
     featured: true

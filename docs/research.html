@@ -43,11 +43,8 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">&#9776;</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="research.html" aria-current="page">Research</a></li>
-      <li><a href="grants.html">Grants</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="software.html">Software</a></li>
-      <li><a href="teaching.html">Teaching</a></li>
-      <li><a href="mentoring.html">Mentoring</a></li>
       <li><a href="people.html">People</a></li>
       <li><a href="join.html">Join</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -61,6 +58,7 @@
       <div>
         <h1>Research</h1>
         <p>Five connected threads, from statistical theory through open software to collaborative science.</p>
+        <p class="page-links"><a href="grants.html">Grants</a> <a href="publications.html">Publications</a></p>
       </div>
       <div class="page-mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-network"/></svg></div>
     </div>
@@ -69,108 +67,88 @@
   <section>
     <div class="wrap narrow">
 
-      <!-- Each thread keeps its index, icon, title and a one-line summary visible
-           when closed, so the page still says what the lab works on before anything
-           is opened. Only the full account collapses. -->
-      <div class="btn-row" id="thread-controls" style="margin:0 0 1.8rem">
-        <button class="btn btn-outline" data-details="open" data-scope="#threads">Expand all</button>
-        <button class="btn btn-outline" data-details="close" data-scope="#threads">Collapse all</button>
+      <div class="stack">
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-composition"/></svg></div>
+          <span class="kicker">Thread 01</span>
+          <h2 class="h3">Compositional data analysis</h2>
+          <p class="teaser">Relative abundances need a sampling fraction, not a normalization.</p>
+          <p>
+            Sequencing gives us relative, not absolute, abundances. Ignoring that fact inflates false
+            positives and can reverse the direction of an estimated effect. Our work on
+            <strong>ANCOM-BC</strong> and <strong>ANCOM-BC2</strong> estimates and corrects the
+            sample-specific sampling fraction directly, delivering valid confidence intervals and
+            controlled false discovery rates for differential abundance, extended to multiple
+            groups, covariate adjustment, and repeated measures.
+          </p>
+          <p class="key-paper">Key paper: <a href="https://doi.org/10.1038/s41592-023-02092-7">Multi-group analysis of compositions of microbiomes with covariate adjustments and repeated measures</a>. <em>Nature Methods</em> (2024).</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-integration"/></svg></div>
+          <span class="kicker">Thread 02</span>
+          <h2 class="h3">Multi-omics integration</h2>
+          <p class="teaser">Each assay is a partial view of one biology; the estimator has to link them.</p>
+          <p>
+            Microbiome, metabolome, proteome, and clinical measurements each capture a partial view
+            of the same biology. We develop correlation and latent-structure estimators that link these
+            layers into a single coherent model; one example is <strong>SECOM</strong>, which recovers
+            both linear and nonlinear associations between microbial taxa without the spurious
+            correlations induced by compositionality.
+          </p>
+          <p class="key-paper">Key papers: <a href="https://doi.org/10.1038/s41467-022-32243-x">Linear and nonlinear correlation estimators unveil undescribed taxa interactions in microbiome data</a>. <em>Nature Communications</em> (2022). <a href="https://doi.org/10.64898/2026.09.10.749540">Structured cross-omics interaction discovery with a triple-graph model</a>. <em>bioRxiv</em> (2026, preprint).</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-causal"/></svg></div>
+          <span class="kicker">Thread 03</span>
+          <h2 class="h3">Causal inference</h2>
+          <p class="teaser">Which features differ is a smaller question than which lie on a pathway.</p>
+          <p>
+            Most omics studies are observational. We work on mediation analysis, confounding adjustment,
+            and treatment-effect estimation tailored to high-dimensional, sparse, compositional exposures
+            and mediators, asking not just which features differ, but which plausibly lie on a causal
+            pathway.
+          </p>
+          <p class="key-paper">Key paper: <a href="https://doi.org/10.1111/irv.70133">Impact of ventilation on respiratory virus transmission in college residence hall cohorts: potential for causal inference about mode of transmission</a>. <em>Influenza and Other Respiratory Viruses</em> (2025).</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-xai"/></svg></div>
+          <span class="kicker">Thread 04</span>
+          <h2 class="h3">Explainable AI</h2>
+          <p class="teaser">Accuracy on its own rarely changes clinical or regulatory practice.</p>
+          <p>
+            Predictive accuracy alone rarely changes clinical or regulatory practice. We build machine-learning
+            methods that pair competitive prediction with interpretable structure, uncertainty quantification,
+            and feature attributions that hold up under the correlation patterns typical of omics data.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-mentoring"/></svg></div>
+          <span class="kicker">Thread 05</span>
+          <h2 class="h3">Translational collaboration</h2>
+          <p class="teaser">Methods are developed against real scientific questions, across six domains.</p>
+          <p>
+            Methods are developed against real scientific questions. Current and past collaborations span:
+          </p>
+          <ul>
+            <li><strong>Cancer</strong>: biomarker discovery and treatment response.</li>
+            <li><strong>Infectious disease</strong>: gut microbiome, systemic inflammation, and HIV-1 acquisition.</li>
+            <li><strong>Aging</strong>: longitudinal shifts in the microbiome and metabolome.</li>
+            <li><strong>Maternal &amp; child health</strong>: early-life exposures and developmental outcomes.</li>
+            <li><strong>Environmental health</strong>: exposure&ndash;microbiome&ndash;outcome pathways.</li>
+            <li><strong>Clinical trials</strong>: design and assessment of trial endpoints.</li>
+          </ul>
+          <p class="key-paper">Key paper: <a href="https://doi.org/10.1038/s42003-024-06816-z">Sexual behavior is linked to changes in gut microbiome and systemic inflammation that lead to HIV-1 infection in men who have sex with men</a>. <em>Communications Biology</em> (2024).</p>
+        </div>
       </div>
 
-      <div class="stack" id="threads">
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-composition"/></svg></div>
-            <span class="kicker">Thread 01</span>
-            <h3>Compositional data analysis</h3>
-            <p class="teaser">Relative abundances need a sampling fraction, not a normalization.</p>
-          </summary>
-          <div class="disclosure">
-        <p>
-          Sequencing gives us relative, not absolute, abundances. Ignoring that fact inflates false
-          positives and can reverse the direction of an estimated effect. Our work on
-          <strong>ANCOM-BC</strong> and <strong>ANCOM-BC2</strong> estimates and corrects the
-          sample-specific sampling fraction directly, delivering valid confidence intervals and
-          controlled false discovery rates for differential abundance, extended to multiple
-          groups, covariate adjustment, and repeated measures.
-        </p>
-        <p class="pub-links">
-          <a class="tag tag-hi" href="publications.html">Related publications</a>
-          <a class="tag" href="software.html">ANCOMBC software</a>
-        </p>
-          </div>
-        </details>
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-integration"/></svg></div>
-            <span class="kicker">Thread 02</span>
-            <h3>Multi-omics integration</h3>
-            <p class="teaser">Each assay is a partial view of one biology; the estimator has to link them.</p>
-          </summary>
-          <div class="disclosure">
-        <p>
-          Microbiome, metabolome, proteome, and clinical measurements each capture a partial view
-          of the same biology. We develop correlation and latent-structure estimators that link these
-          layers into a single coherent model; one example is <strong>SECOM</strong>, which recovers
-          both linear and nonlinear taxa&ndash;taxa associations without the spurious correlations
-          induced by compositionality.
-        </p>
-          </div>
-        </details>
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-causal"/></svg></div>
-            <span class="kicker">Thread 03</span>
-            <h3>Causal inference</h3>
-            <p class="teaser">Which features differ is a smaller question than which lie on a pathway.</p>
-          </summary>
-          <div class="disclosure">
-        <p>
-          Most omics studies are observational. We work on mediation analysis, confounding adjustment,
-          and treatment-effect estimation tailored to high-dimensional, sparse, compositional exposures
-          and mediators, asking not just which features differ, but which plausibly lie on a causal
-          pathway.
-        </p>
-          </div>
-        </details>
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-xai"/></svg></div>
-            <span class="kicker">Thread 04</span>
-            <h3>Explainable AI</h3>
-            <p class="teaser">Accuracy on its own rarely changes clinical or regulatory practice.</p>
-          </summary>
-          <div class="disclosure">
-        <p>
-          Predictive accuracy alone rarely changes clinical or regulatory practice. We build machine-learning
-          methods that pair competitive prediction with interpretable structure, uncertainty quantification,
-          and feature attributions that hold up under the correlation patterns typical of omics data.
-        </p>
-          </div>
-        </details>
-        <details class="card">
-          <summary>
-            <div class="icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-mentoring"/></svg></div>
-            <span class="kicker">Thread 05</span>
-            <h3>Translational collaboration</h3>
-            <p class="teaser">Methods are developed against real scientific questions, across six domains.</p>
-          </summary>
-          <div class="disclosure">
-        <p>
-          Methods are developed against real scientific questions. Current and past collaborations span:
-        </p>
-        <ul>
-          <li><strong>Cancer</strong>: biomarker discovery and treatment response.</li>
-          <li><strong>Infectious disease</strong>: gut microbiome, systemic inflammation, and HIV-1 acquisition.</li>
-          <li><strong>Aging</strong>: longitudinal shifts in the microbiome and metabolome.</li>
-          <li><strong>Maternal &amp; child health</strong>: early-life exposures and developmental outcomes.</li>
-          <li><strong>Environmental health</strong>: exposure&ndash;microbiome&ndash;outcome pathways.</li>
-          <li><strong>Clinical trials</strong>: design and assessment of trial endpoints.</li>
-        </ul>
-          </div>
-        </details>
-      </div>
+    </div>
+  </section>
 
+  <section class="soft">
+    <div class="wrap narrow">
+      <h2>Funding</h2>
+      <p>Current projects are supported by the National Institutes of Health (NIEHS and NIAID), the National Science Foundation and Belmont Forum, and the University of Maryland.</p>
+      <p class="more"><a href="grants.html">All grants</a></p>
     </div>
   </section>
 </main>
@@ -179,7 +157,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>MATRIX Lab</h4>
+        <h2>MATRIX Lab</h2>
         <p>Multi-omic Analytics, Translational Research, Inference &amp; eXplainable AI.</p>
         <p>Department of Epidemiology and Biostatistics<br>
            University of Maryland School of Public Health<br>
@@ -187,7 +165,7 @@
            College Park, MD 20742</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2>Site</h2>
         <ul>
           <li><a href="research.html">Research</a></li>
           <li><a href="grants.html">Grants</a></li>
@@ -197,14 +175,15 @@
           <li><a href="mentoring.html">Mentoring</a></li>
           <li><a href="people.html">People</a></li>
           <li><a href="join.html">Join</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Elsewhere</h4>
+        <h2>Elsewhere</h2>
         <ul>
           <li><a href="https://sph.umd.edu/people/huang-lin">UMCP faculty profile</a></li>
           <li><a href="https://scholar.google.com/citations?user=ysKnF2EAAAAJ&amp;hl=en">Google Scholar</a></li>
-          <li><a href="https://www.bioconductor.org/packages/ANCOMBC/">Bioconductor: ANCOMBC</a></li>
+          <li><a href="https://matrix-research-lab.github.io/software/">Open-source software website</a></li>
           <li><a href="mailto:hlin1239@umd.edu">hlin1239@umd.edu</a></li>
         </ul>
       </div>
